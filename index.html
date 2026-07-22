@@ -197,7 +197,7 @@ function parseRowsIntoCategorias(rows) {
     const headerRow = rows[i + 1];
     if (!headerRow) continue;
 
-    const isSimple = normalizeName(headerRow[1] || '') === 'CANT.';
+    const isSimple = normalizeName(headerRow[1] || '').startsWith('CANT') || headerRow.length <= 2;
     const catId = name.toLowerCase().replace(/\s+/g, '_');
 
     if (isSimple) {
@@ -353,6 +353,10 @@ function renderCategorias() {
 }
 
 function renderGridCat(el, cat) {
+  if (!cat.productos || cat.productos.length === 0) {
+    renderSimpleCat(el, cat);
+    return;
+  }
   const wrap = document.createElement('div');
   wrap.className = 'tabla-wrap';
   let html = '<table><thead><tr><th>' + cat.nombre + '</th>';
